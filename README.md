@@ -81,6 +81,48 @@ Step 7: Save Your Work
 •	Save the Circuit: Click "Save" to keep your circuit design and code for future use.
 
 ## PROGRAM
+#include <LiquidCrystal.h><br>
+// initialize the library with the numbers of the interface pins<br>
+LiquidCrystal lcd(12, 11, 5, 4, 3, 2);<br>
+void setup() {<br>
+  Serial.begin(9600);<br>
+  // set up the LCD's number of columns and rows:<br>
+  lcd.begin(16, 2);<br>
+  pinMode(13,OUTPUT);<br>
+  pinMode(7,OUTPUT);<br>
+  pinMode(6,OUTPUT);<br>
+}<br>
+void loop() {<br>
+  int gas_data;<br>
+  gas_data = analogRead(A0);<br>
+  lcd.setCursor(00,00);<br>
+  lcd.print("Gas :");<br>
+  lcd.setCursor(6,00);<br>
+  lcd.print(gas_data);<br>
+  if(gas_data > 800){<br>
+  	digitalWrite(13,HIGH);<br>
+    delay(100);<br>
+    digitalWrite(13,LOW);<br>
+    lcd.setCursor(00,1);<br>
+    lcd.print("DANGER");<br>
+  }else if(gas_data > 700){<br>
+    digitalWrite(6,HIGH);<br>
+  	delay(100);<br>
+    digitalWrite(6,LOW);<br>
+    lcd.setCursor(00,1);<br>
+    lcd.print("WARNING");<br>
+  }else {<br>
+    digitalWrite(7,HIGH);<br>
+    lcd.setCursor(00,1);<br>
+    lcd.print("SAFE");<br>
+  }<br>
+  Serial.println(gas_data);<br>
+  delay(100);<br>
+  lcd.clear();<br>
+}<br>
+
 ## OUPUT
+ <img width="490" height="282" alt="image" src="https://github.com/user-attachments/assets/d6a4a134-f11f-474d-a0a5-5742318398d3" />
+
 ## Result:
 The quality of air is measured using Gas Sensor MQ-2 with Arduino UNO Board/ESP-32 using Tinker CAD Verified Successfully.
